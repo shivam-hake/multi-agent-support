@@ -16,10 +16,10 @@ function setBusy(busy) {
   ['#send', '#yes', '#no', '#new'].forEach((id) => { $(id).disabled = busy; });
 }
 
-async function post(url, data) {
+async function post(url, data, headers = {}) {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(data),
   });
   const json = await response.json().catch(() => ({}));
@@ -60,10 +60,10 @@ function render(result) {
   }
 }
 
-async function send(url, data) {
+async function send(url, data, headers) {
   setBusy(true);
   try {
-    render(await post(url, data));
+    render(await post(url, data, headers));
     await refreshEvents();
   } catch (error) {
     bubble('Error: ' + error.message, 'ai');
@@ -82,8 +82,14 @@ $('#form').addEventListener('submit', (e) => {
   send('/api/chat', { question, thread_id: thread });
 });
 
-$('#yes').onclick = () => send('/api/approve', { thread_id: thread, approved: true });
-$('#no').onclick = () => send('/api/approve', { thread_id: thread, approved: false });
+function decide(approved) {
+  const password = prompt('Reviewer password');
+  if (password === null) return; // Cancel pressed
+  send('/api/approve', { thread_id: thread, approved }, { 'X-Approval-Password': password });
+}
+
+$('#yes').onclick = () => decide(true);
+$('#no').onclick = () => decide(false);
 
 $('#new').onclick = () => {
   thread = null;

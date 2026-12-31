@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     # Guardrails
     enable_nemo: bool = True
 
+    # Needed to approve or reject refunds
+    approval_password: str = ''
+
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
 
