@@ -1,0 +1,32 @@
+{
+    "sqltools.connections": [
+        {
+            "pgOptions": {
+                "ssl": {
+                    "rejectUnauthorized": true
+                }
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "postgresql://enterprise_user:P8Jx0ICVu8aGjrWQXmZJO5CJdMWSW8hZ@dpg-dcr2e4flk1mc7380thg0-a.oregon-postgres.render.com/enterprise_agents_9cou",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "database": "enterprise_agents_9cou",
+            "username": "enterprise_user",
+            "name": "enterprise-agents-db"
+        },
+        {
+            "pgOptions": {
+                "ssl": {
+                    "rejectUnauthorized": true
+                }
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "driver": "PostgreSQL",
+            "connectString": "postgresql://neondb_owner:npg_guGaVHo82eRm@ep-falling-flower-bsq3bi67-pooler.c-7.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+            "name": "neon"
+        }
+    ]
+}
